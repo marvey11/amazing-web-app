@@ -51,7 +51,7 @@ const ModalDialog = ({
           <p>{text}</p>
         </div>
         <div className="flex justify-end gap-2 border-t border-slate-200 px-6 py-4">
-          {buttonsDisplayed.map((btype: DialogButtonType) => (
+          {buttonsDisplayed.map((btype) => (
             // TODO: make the variant configurable
             <DialogButton
               key={btype}

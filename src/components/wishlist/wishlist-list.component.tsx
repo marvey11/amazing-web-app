@@ -1,4 +1,3 @@
-import { AxiosResponse } from "axios";
 import {
   useCallback,
   useEffect,
@@ -62,7 +61,7 @@ export const WishlistListComponent = (): ReactElement => {
 
     void service
       .getAllWishlists()
-      .then((response: AxiosResponse<Wishlist[]>) => {
+      .then((response) => {
         dispatch({ type: ActionTypes.SetSuccess, payload: response.data });
       })
       .catch((error: unknown) => {
@@ -121,7 +120,7 @@ export const WishlistListComponent = (): ReactElement => {
   const onConfirmationClosed = (deleteConfirmed: boolean): void => {
     // the hide-confirmation dispatch below will reset the wishlist
     // need to retrieve it beforehand --> but only if the deletion was actually confirmed by the user
-    const wishlist: Wishlist | undefined = deleteConfirmed
+    const wishlist = deleteConfirmed
       ? state.pendingDeletion.pendingWishlist
       : undefined;
 
