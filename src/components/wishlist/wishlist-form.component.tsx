@@ -1,10 +1,9 @@
-import { AxiosResponse } from "axios";
 import {
-  type SyntheticEvent,
   useEffect,
   useMemo,
   useReducer,
   type ReactElement,
+  type SyntheticEvent,
 } from "react";
 import { useParams } from "react-router";
 import { WishlistService } from "../../services";
@@ -34,14 +33,12 @@ export const WishlistForm = ({ mode }: WishlistFormProps): ReactElement => {
   useEffect(() => {
     if (typeof id === "string" && id.length > 0) {
       // ID was provided --> get the appropriate wishlist from the REST API
-      void service
-        .getOneWishlist(id)
-        .then((response: AxiosResponse<Wishlist>) => {
-          dispatch({
-            type: ActionTypes.SetWishlistData,
-            payload: response.data,
-          });
+      void service.getOneWishlist(id).then((response) => {
+        dispatch({
+          type: ActionTypes.SetWishlistData,
+          payload: response.data,
         });
+      });
     }
   }, [id, service, dispatch]);
 
@@ -49,7 +46,7 @@ export const WishlistForm = ({ mode }: WishlistFormProps): ReactElement => {
     if (mode === "create") {
       void service
         .createWishlist(createWishlistFromState(state))
-        .then((response: AxiosResponse) => {
+        .then((response) => {
           console.log(response);
         })
         .catch((error: unknown) => {
@@ -59,7 +56,7 @@ export const WishlistForm = ({ mode }: WishlistFormProps): ReactElement => {
       // edit mode
       void service
         .modifyWishlist(createWishlistFromState(state))
-        .then((response: AxiosResponse) => {
+        .then((response) => {
           console.log(response);
         })
         .catch((error: unknown) => {
